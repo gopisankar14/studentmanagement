@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div><span class="logo">🎓</span><div><h1>Student Management</h1><p>Keep student records simple and organized</p></div></div><span class="badge">DEMO PROJECT</span></header>
+  <main class="container">
+    <section class="stats"><article><span>Total Students</span><strong id="total-count">0</strong></article><article><span>Average Mark</span><strong id="average-mark">—</strong></article><article><span>Top Performer</span><strong id="top-student">—</strong></article></section>
+    <section class="panel">
+      <div class="panel-title"><div><p class="eyebrow">STUDENT DIRECTORY</p><h2 id="form-heading">Add a student</h2></div><button id="reset-demo" class="button secondary">Reset sample data</button></div>
+      <form id="student-form">
+        <input type="hidden" id="student-id">
+        <label>Full name<input id="name" required maxlength="60" placeholder="e.g. Gopi Sankar"></label>
+        <label>Roll number<input id="roll" required maxlength="20" placeholder="e.g. CSE101"></label>
+        <label>Department<select id="department" required><option value="">Choose department</option><option>CSE</option><option>IT</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option></select></label>
+        <label>Mark (0–100)<input id="mark" required type="number" min="0" max="100" placeholder="e.g. 85"></label>
+        <div class="form-actions"><button class="button" type="submit" id="save-button">Add student</button><button class="button secondary" type="button" id="cancel-edit" hidden>Cancel edit</button></div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="list-heading"><div><p class="eyebrow">RECORDS</p><h2>All students</h2></div><input id="search" type="search" placeholder="Search name, roll or department..." aria-label="Search students"></div>
+      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Roll No.</th><th>Department</th><th>Mark</th><th>Grade</th><th>Actions</th></tr></thead><tbody id="student-rows"></tbody></table></div>
+      <p class="note">Records are saved in this browser using localStorage. This demo does not use a server or database.</p>
+    </section>
+  </main><div id="toast" class="toast" role="status"></div><footer>Student Management System • Student portfolio project</footer>
+</body></html>
